@@ -67,6 +67,17 @@ public abstract class SealUtil {
     }
 
     /**
+     * 保存BufferedImage到指定路径
+     *
+     * @param image    BufferedImage对象
+     * @param fullPath 保存全路径
+     * @throws Exception 异常
+     */
+    public static void buildAndStoreBytes(BufferedImage image, String fullPath) throws Exception {
+        storeBytes(buildBytes(image), fullPath);
+    }
+
+    /**
      * 生成印章图片
      *
      * @param conf 配置文件

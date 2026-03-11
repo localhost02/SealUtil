@@ -2,13 +2,36 @@ import cn.localhost01.seal.SealUtil;
 import cn.localhost01.seal.configuration.SealCircle;
 import cn.localhost01.seal.configuration.SealConfiguration;
 import cn.localhost01.seal.configuration.SealFont;
+import cn.localhost01.seal.gui.SealGeneratorGUI;
 
+import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 
 public class Main {
 
     public static void main(String[] args) throws Exception {
+        if (args.length > 0 && args[0].equals("--cli")) {
+            runCommandLine();
+        } else {
+            runGUI();
+        }
+    }
+
+    private static void runGUI() {
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        SwingUtilities.invokeLater(() -> {
+            SealGeneratorGUI gui = new SealGeneratorGUI();
+            gui.setVisible(true);
+        });
+    }
+
+    private static void runCommandLine() throws Exception {
         /**
          * 印章配置文件
          */
