@@ -128,7 +128,7 @@ public class Main {
 
         //1.生成公章
         try {
-            SealUtil.buildAndStoreSeal(configuration, "C:\\Users\\localhost01\\Desktop\\公章.png");
+            SealUtil.buildAndStoreSeal(configuration, "D:\\公章.png");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -136,7 +136,7 @@ public class Main {
         //2.生成私章
         SealFont font = new SealFont();
         font.setFontSize(120).setBold(true).setFontText("诸葛孔明");
-        SealUtil.buildAndStorePersonSeal(300, 16, font, "印", "C:\\Users\\localhost01\\Desktop\\私章.png");
+        SealUtil.buildAndStorePersonSeal(300, 16, font, "印", "D:\\私章.png");
     }
 
 }
